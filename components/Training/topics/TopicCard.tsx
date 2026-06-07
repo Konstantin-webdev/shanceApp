@@ -1,6 +1,5 @@
 import { useTheme } from "@/components/ThemeProvider";
 import { topicTitles } from "@/components/data/professionTopicMapping";
-import { LinearGradient } from "expo-linear-gradient";
 import { Text, TouchableOpacity, View } from "react-native";
 
 interface TopicCardProps {
@@ -10,30 +9,39 @@ interface TopicCardProps {
   onPress: () => void;
 }
 
-export function TopicCard({ topicKey, answered, total, onPress }: TopicCardProps) {
+export function TopicCard({
+  topicKey,
+  answered,
+  total,
+  onPress,
+}: TopicCardProps) {
   const { colors } = useTheme();
   const percent = Math.round((answered / total) * 100) || 0;
   const isComplete = percent === 100;
   const title = topicTitles[topicKey] || topicKey;
 
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.7} style={{ marginBottom: 12 }}>
-      <View style={{ borderRadius: 12, overflow: "hidden", position: "relative" }}>
-        {/* Градиентная заливка по прогрессу */}
-        <LinearGradient
-          colors={[colors.primary + "40", colors.primary + "10"]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
+    <TouchableOpacity
+      onPress={onPress}
+      activeOpacity={0.7}
+      style={{ marginBottom: 12 }}
+    >
+      <View
+        style={{ borderRadius: 12, overflow: "hidden", position: "relative" }}
+      >
+        {/* Заливка прогресса (без градиента) */}
+        <View
           style={{
             position: "absolute",
             left: 0,
             top: 0,
             bottom: 0,
             width: `${percent}%`,
+            backgroundColor: colors.primary + "40", // просто полупрозрачный цвет
           }}
         />
 
-        {/* Основная карточка — рамка зелёная если пройдена */}
+        {/* Основная карточка */}
         <View
           style={{
             backgroundColor: colors.card,
@@ -83,7 +91,6 @@ export function TopicCard({ topicKey, answered, total, onPress }: TopicCardProps
             />
           </View>
 
-          {/* Текст прогресса: сколько пройдено из скольки */}
           <Text style={{ fontSize: 12, color: colors.muted }}>
             Пройдено: {answered} из {total} вопросов
           </Text>
