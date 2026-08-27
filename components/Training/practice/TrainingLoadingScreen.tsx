@@ -1,4 +1,4 @@
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import React from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 

@@ -1,5 +1,5 @@
-import { useTheme } from "@/components/ThemeProvider";
-import { useExamHints } from "@/hooks/useExamHints"; // 👈 1. Импортируем хук
+import { useTheme } from "@/shared/theme/ThemeProvider";
+import { useExamHints } from "@/features/exam/hooks/useExamHints"; // 👈 1. Импортируем хук
 import { Check, X } from "lucide-react-native";
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";

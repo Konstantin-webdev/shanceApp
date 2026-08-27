@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 
 interface AdditionalStatsProps {
   stats: {

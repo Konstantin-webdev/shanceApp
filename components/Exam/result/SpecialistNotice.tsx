@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 
 export function SpecialistNotice() {
   const { colors, isDark } = useTheme();

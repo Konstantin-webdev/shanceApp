@@ -1,7 +1,7 @@
 import React from "react";
 import { View, TouchableOpacity, Text, StyleSheet } from "react-native";
 import { Award, Home, RotateCcw } from "lucide-react-native";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 
 interface ActionButtonsProps {
   onViewStats: () => void;

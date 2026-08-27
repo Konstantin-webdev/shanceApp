@@ -1,4 +1,4 @@
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { useRouter } from "expo-router";
 import { ArrowLeft, CheckCircle } from "lucide-react-native";
 import React, { useMemo } from "react";

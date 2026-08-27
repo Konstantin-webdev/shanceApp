@@ -1,4 +1,4 @@
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { TouchableOpacity, Text, View } from "react-native";
 
 interface ExamFooterProps {

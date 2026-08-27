@@ -1,5 +1,5 @@
 import { useUserStore } from "@/components/store/useUserStore";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { Check, X } from "lucide-react-native";
 import React, { useState } from "react";
 import { Alert, Text, TextInput, TouchableOpacity, View } from "react-native";

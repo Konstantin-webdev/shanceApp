@@ -6,9 +6,9 @@ import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { ProfessionInfo } from "@/components/ProfessionInfo";
 import { SectionHeader } from "@/components/SectionHeader/SectionHeader";
 import { useProfessionStore } from "@/components/store/useProfessionStore";
-import { useTheme } from "@/components/ThemeProvider";
-import { FEATURE_CONFIGS, RULES } from "@/constants/examStart";
-import { ExamScreenStyles } from "@/styles/exam/ExamScreen.styles";
+import { useTheme } from "@/shared/theme/ThemeProvider";
+import { FEATURE_CONFIGS, RULES } from "@/features/exam/constants";
+import { ExamScreenStyles } from "@/features/exam/ExamScreen.styles";
 
 export default function ExamScreen() {
   const router = useRouter();
@@ -32,7 +32,7 @@ export default function ExamScreen() {
   return (
     <View style={styles.safeArea}>
       <ScrollView style={styles.container}>
-        <SectionHeader title="Экзамен" titleColor={colors.tabExam} subtitle="Режим проверки знаний" />
+        <SectionHeader title="Экзамен" titleColor={colors.primary} subtitle="Режим проверки знаний" />
 
         <View style={styles.content}>
           {selectedProfession && (

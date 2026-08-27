@@ -1,5 +1,5 @@
 import { View, Text } from "react-native";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 
 export function LoadingState() {
   const { colors } = useTheme();

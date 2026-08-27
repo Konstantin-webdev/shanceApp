@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Text } from "react-native";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 
 interface ExamTimerProps {
   durationMinutes: number;

@@ -1,5 +1,5 @@
 // components/Training/topics/OverallProgressCircle.tsx
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { Text, View } from "react-native";
 import Svg, { Circle, G } from "react-native-svg";
 

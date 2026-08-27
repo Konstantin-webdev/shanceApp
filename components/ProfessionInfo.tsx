@@ -1,5 +1,5 @@
 
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { StyleSheet, Text, View } from "react-native";
 import { professionTopicMapping } from "./data/professionTopicMapping";
 import type { IProfession } from "./types/profession";

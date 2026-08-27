@@ -6,7 +6,7 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-nati
 import { ProfessionInfo } from "@/components/ProfessionInfo";
 import { SectionHeader } from "@/components/SectionHeader/SectionHeader";
 import { useProfessionStore } from "@/components/store/useProfessionStore";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 
 export default function TrainingScreen() {
   const router = useRouter();
@@ -119,7 +119,7 @@ export default function TrainingScreen() {
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
         <SectionHeader
           title="Тренировка"
-          titleColor={colors.tabTraining}
+          titleColor={colors.primary}
           subtitle="Начните подготовку по выбранной профессии"
         />
 

@@ -3,7 +3,7 @@ import ProfessionSelectionScreen from "@/components/ProfessionSelectionScreen";
 import { useOnboardingStore } from "@/components/store/useOnboardingStore";
 import { useProfessionStore } from "@/components/store/useProfessionStore";
 import { useUserStore } from "@/components/store/useUserStore";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import { ThemeProvider } from "@/shared/theme/ThemeProvider";
 import WelcomeScreen from "@/components/WelcomeScreen";
 import { Stack } from "expo-router";
 import { useEffect, useState } from "react";

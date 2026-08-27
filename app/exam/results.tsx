@@ -1,17 +1,17 @@
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { ScrollView, StatusBar, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { ActionButtons } from "@/components/Exam/result/ResultFooterButtons";
-import { ResultHeader } from "@/components/Exam/result/ResultHeader";
-import { QuestionDetails } from "@/components/Exam/result/ResultQuestionDetails";
-import { StatsCard } from "@/components/Exam/result/ResultStats";
-import { SpecialistNotice } from "@/components/Exam/result/SpecialistNotice";
-import { styles } from "@/components/Exam/styles";
-import { useExamResultStore } from "@/components/store/examResultStore";
-import { saveExamResult } from "@/utils/examResultsStorage";
+import { ActionButtons } from "@/features/exam/components/result/ResultFooterButtons";
+import { ResultHeader } from "@/features/exam/components/result/ResultHeader";
+import { QuestionDetails } from "@/features/exam/components/result/ResultQuestionDetails";
+import { StatsCard } from "@/features/exam/components/result/ResultStats";
+import { SpecialistNotice } from "@/features/exam/components/result/SpecialistNotice";
+import { styles } from "@/features/exam/styles";
+import { useExamResultStore } from "@/features/exam/store/examResultStore";
+import { saveExamResult } from "@/features/exam/utils/examResultsStorage";
 
 export default function ExamResultsScreen() {
   const router = useRouter();
@@ -61,6 +61,7 @@ export default function ExamResultsScreen() {
             <ResultHeader
               passed={result.passed}
               professionName={result.professionName}
+              score={result.score}
             />
 
             <StatsCard

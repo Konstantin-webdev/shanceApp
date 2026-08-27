@@ -1,4 +1,4 @@
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { User } from "lucide-react-native";
 import { useMemo, useState } from "react";
 import {
