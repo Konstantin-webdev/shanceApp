@@ -1,6 +1,6 @@
-import { useTheme } from "@/components/ThemeProvider";
-import type { PersistedExamResult } from "@/components/types/exam";
-import { formatDate, formatTime } from "@/utils/examResultsStorage";
+import { useTheme } from "@/shared/theme/ThemeProvider";
+import type { PersistedExamResult } from "@/features/exam/types";
+import { formatDate, formatTime } from "@/features/exam/utils/examResultsStorage";
 import React, { useMemo } from "react";
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 

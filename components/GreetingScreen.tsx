@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet, Animated } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useEffect, useRef } from "react";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { User } from "lucide-react-native";
 
 interface GreetingScreenProps {

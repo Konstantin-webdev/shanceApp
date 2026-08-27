@@ -1,10 +1,10 @@
-import { ExamContent } from "@/components/Exam/session/ExamContent";
-import { ExamFooter } from "@/components/Exam/session/ExamFooter";
-import { ExamHeader } from "@/components/Exam/session/ExamHeader";
-import { useTheme } from "@/components/ThemeProvider";
-import { useExamResultStore } from "@/components/store/examResultStore";
+import { ExamContent } from "@/features/exam/components/session/ExamContent";
+import { ExamFooter } from "@/features/exam/components/session/ExamFooter";
+import { ExamHeader } from "@/features/exam/components/session/ExamHeader";
+import { useTheme } from "@/shared/theme/ThemeProvider";
+import { useExamResultStore } from "@/features/exam/store/examResultStore";
 import { useProfessionStore } from "@/components/store/useProfessionStore";
-import { useExamSession } from "@/utils/useExamSession";
+import { useExamSession } from "@/features/exam/hooks/useExamSession";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import { Text, View } from "react-native";

@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { CheckCircle, Clock, XCircle } from "lucide-react-native";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 
 interface StatsCardProps {
   correctAnswers: number;

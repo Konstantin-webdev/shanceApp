@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { useTheme } from '../ThemeProvider';
+import { useTheme } from '@/shared/theme/ThemeProvider';
 
 interface SectionHeaderProps {
     title: string;

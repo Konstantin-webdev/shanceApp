@@ -1,6 +1,6 @@
 import { View, Text } from "react-native";
 import { BookOpen } from "lucide-react-native";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 
 export function EmptyState() {
   const { colors } = useTheme();

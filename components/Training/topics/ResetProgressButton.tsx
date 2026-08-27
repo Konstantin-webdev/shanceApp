@@ -1,5 +1,5 @@
 // @/components/Training/topics/ResetProgressButton.tsx
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { clearProfessionProgress } from "@/utils/progressStorage";
 import { Trash2 } from "lucide-react-native"; // ✅ Иконка из Lucide
 import { useState } from "react";

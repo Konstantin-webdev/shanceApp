@@ -1,4 +1,4 @@
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { Tabs } from "expo-router";
 import {
   BookOpenText,
@@ -13,33 +13,14 @@ import { SafeAreaView } from "react-native-safe-area-context";
 function TabIcon({
   Icon,
   focused,
-  tabKey,
   size = 24,
 }: {
   Icon: LucideIcon;
   focused: boolean;
-  tabKey: string;
   size: number;
 }) {
   const { colors } = useTheme();
-
-  const getTabColor = () => {
-    switch (tabKey) {
-      case "training":
-        return colors.tabTraining;
-      case "exam":
-        return colors.tabExam;
-      case "stats":
-        return colors.tabStats;
-      case "settings":
-        return colors.tabSettings;
-      default:
-        return colors.primary;
-    }
-  };
-
-  const tabColor = getTabColor();
-  const color = focused ? tabColor : colors.tabBarInactive;
+  const color = focused ? colors.tabBarActive : colors.tabBarInactive;
 
   return (
     <View style={styles.iconContainer}>
@@ -81,7 +62,6 @@ export default function TabLayout() {
               <TabIcon
                 Icon={BookOpenText}
                 focused={focused}
-                tabKey="training"
                 size={size}
               />
             ),
@@ -95,7 +75,6 @@ export default function TabLayout() {
               <TabIcon
                 Icon={FileCheck}
                 focused={focused}
-                tabKey="exam"
                 size={size}
               />
             ),
@@ -109,7 +88,6 @@ export default function TabLayout() {
               <TabIcon
                 Icon={ChartColumn}
                 focused={focused}
-                tabKey="stats"
                 size={size}
               />
             ),
@@ -123,7 +101,6 @@ export default function TabLayout() {
               <TabIcon
                 Icon={Settings2}
                 focused={focused}
-                tabKey="settings"
                 size={size}
               />
             ),

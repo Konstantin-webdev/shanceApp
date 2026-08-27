@@ -1,4 +1,4 @@
-import { ThemeColors, useTheme } from "@/components/ThemeProvider";
+import { ThemeColors, useTheme } from "@/shared/theme/ThemeProvider";
 import { IQuestion } from "@/components/types/questions";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";

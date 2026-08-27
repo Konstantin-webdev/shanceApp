@@ -1,6 +1,6 @@
 import { View, Text, TouchableOpacity } from "react-native";
 import { ArrowLeft } from "lucide-react-native";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { useRouter } from "expo-router";
 import type { IProfession } from "@/components/types/profession";
 

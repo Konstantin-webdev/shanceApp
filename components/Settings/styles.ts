@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { ThemeColors } from "../ThemeProvider";
+import { ThemeColors } from "@/shared/theme/ThemeProvider";
 
 export const createSettingsStyles = (colors: ThemeColors, isDark: boolean) =>
   StyleSheet.create({
