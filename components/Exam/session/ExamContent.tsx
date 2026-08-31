@@ -1,4 +1,4 @@
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { IQuestionOption } from "@/components/types/questions";
 import { useExamHints } from "@/hooks/useExamHints";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";

@@ -1,5 +1,5 @@
 
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { EmptyState } from "@/components/Training/topics/EmptyState";
 import { ErrorState } from "@/components/Training/topics/ErrorState";
 import { LoadingState } from "@/components/Training/topics/LoadingState";

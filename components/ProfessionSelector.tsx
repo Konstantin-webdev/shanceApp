@@ -1,5 +1,5 @@
 // components/ProfessionSelector.tsx
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { getQuestionCountForProfession, professionsList } from "@/constants/professionsList";
 import { Briefcase, ChevronDown, Search, X } from "lucide-react-native";
 import React, { useMemo, useState } from "react";

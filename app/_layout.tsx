@@ -3,11 +3,12 @@ import ProfessionSelectionScreen from "@/components/ProfessionSelectionScreen";
 import { useOnboardingStore } from "@/components/store/useOnboardingStore";
 import { useProfessionStore } from "@/components/store/useProfessionStore";
 import { useUserStore } from "@/components/store/useUserStore";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import { ThemeProvider } from "@/shared/theme/ThemeProvider";
 import WelcomeScreen from "@/components/WelcomeScreen";
 import { Stack } from "expo-router";
 import { useEffect, useState } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { getUserId } from "@/features/exam/utils/userId";
 
 const SESSION_TIMEOUT = 5 * 60 * 1000;
 
@@ -24,6 +25,12 @@ export default function RootLayout() {
   const [currentScreen, setCurrentScreen] = useState<
     "loading" | "welcome" | "greeting" | "profession" | "tabs"
   >("loading");
+
+  useEffect(() => {
+    getUserId().catch((error) => {
+      console.warn("Не удалось инициализировать userId", error);
+    });
+  }, []);
 
   useEffect(() => {
     const now = Date.now();

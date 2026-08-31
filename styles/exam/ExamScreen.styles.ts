@@ -1,4 +1,4 @@
-import { ThemeColors } from "@/components/ThemeProvider";
+import { ThemeColors } from "@/shared/theme/ThemeProvider";
 import { StyleSheet } from "react-native";
 
 export const ExamScreenStyles = (colors: ThemeColors) =>

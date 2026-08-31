@@ -1,6 +1,6 @@
 import { View, Text, TouchableOpacity } from "react-native";
 import { AlertCircle, RefreshCw } from "lucide-react-native";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 
 interface ErrorStateProps {
   error?: Error | string;

@@ -1,4 +1,4 @@
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { topicTitles } from "@/components/data/professionTopicMapping";
 import { Text, TouchableOpacity, View } from "react-native";
 

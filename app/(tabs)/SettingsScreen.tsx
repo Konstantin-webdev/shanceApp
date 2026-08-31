@@ -15,7 +15,7 @@ import UserNameEditor from "@/components/Settings/UserNameEditor";
 import { useOnboardingStore } from "@/components/store/useOnboardingStore";
 import { useProfessionStore } from "@/components/store/useProfessionStore";
 import { useUserStore } from "@/components/store/useUserStore";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import ThemeSelector from "@/components/ThemeSelector";
 
 export default function SettingsScreen() {
@@ -123,7 +123,7 @@ export default function SettingsScreen() {
     <ScrollView style={styles.container}>
       <SectionHeader
         title="Настройки"
-        titleColor={colors.tabSettings}
+        titleColor={colors.primary}
         subtitle="Управление профилем и приложением"
       />
       <View style={styles.inner}>

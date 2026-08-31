@@ -1,14 +1,20 @@
-import { ExamContent } from "@/components/Exam/session/ExamContent";
-import { ExamFooter } from "@/components/Exam/session/ExamFooter";
-import { ExamHeader } from "@/components/Exam/session/ExamHeader";
-import { useTheme } from "@/components/ThemeProvider";
-import { useExamResultStore } from "@/components/store/examResultStore";
+import { ExamContent } from "@/features/exam/components/session/ExamContent";
+import { ExamFooter } from "@/features/exam/components/session/ExamFooter";
+import { ExamHeader } from "@/features/exam/components/session/ExamHeader";
+import { useTheme } from "@/shared/theme/ThemeProvider";
+import { useExamResultStore } from "@/features/exam/store/examResultStore";
 import { useProfessionStore } from "@/components/store/useProfessionStore";
-import { useExamSession } from "@/utils/useExamSession";
+import { useExamSession } from "@/features/exam/hooks/useExamSession";
 import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useUserStore } from "@/components/store/useUserStore";
+import {
+  saveBestRatingIfBetter,
+  updateLeaderboardWithLocalBest,
+} from "@/features/exam/utils/bestRating";
+import { syncBestRating } from "@/features/exam/api/leaderboard";
 
 export default function ExamSessionScreen() {
   const router = useRouter();
@@ -43,6 +49,27 @@ export default function ExamSessionScreen() {
       answersData: results.answers,
       timeUp,
     });
+    (async () => {
+      try {
+        const userName = useUserStore.getState().userName || "Пользователь";
+        const updated = await saveBestRatingIfBetter(
+          results.correctCount,
+          elapsedSeconds,
+          userName,
+          selectedProfession.name,
+          selectedProfession.id,
+        );
+
+        if (updated) {
+          // Сначала обновляем локальный стор, чтобы сразу видеть результат
+          await updateLeaderboardWithLocalBest();
+          // Затем пробуем синхронизировать с сервером
+          await syncBestRating();
+        }
+      } catch (error) {
+        console.warn("Ошибка сохранения/синхронизации результата", error);
+      }
+    })();
 
     router.replace("/exam/results");
   };
@@ -61,7 +88,14 @@ export default function ExamSessionScreen() {
 
   if (exam.isLoading) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.background }}>
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          backgroundColor: colors.background,
+        }}
+      >
         <Text style={{ color: colors.text }}>Загрузка вопросов...</Text>
       </View>
     );

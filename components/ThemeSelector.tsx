@@ -1,9 +1,9 @@
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { Moon, Smartphone, Sun } from "lucide-react-native";
 import React, { useMemo } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import type { ThemeType } from "./store/useThemeStore";
-import { useThemeStore } from "./store/useThemeStore";
+import type { ThemeType } from "@/shared/theme/useThemeStore";
+import { useThemeStore } from "@/shared/theme/useThemeStore";
 
 const ThemeSelector = () => {
   const { theme, setTheme } = useThemeStore();

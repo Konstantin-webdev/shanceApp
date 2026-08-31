@@ -3,11 +3,15 @@ import { AdditionalStats } from "@/components/Statistics/AdditionalStats";
 import { MainStats } from "@/components/Statistics/MainStats";
 import { ResultHistory } from "@/components/Statistics/ResultHistory";
 import { useProfessionStore } from "@/components/store/useProfessionStore";
-import { useTheme } from "@/components/ThemeProvider";
-import type { PersistedExamResult } from "@/components/types/exam";
-import { clearExamResults, getStatistics } from "@/utils/examResultsStorage";
+import { useTheme } from "@/shared/theme/ThemeProvider";
+import type { PersistedExamResult } from "@/features/exam/types";
+import {
+  clearExamResults,
+  getStatistics,
+} from "@/features/exam/utils/examResultsStorage";
 import React, { useEffect, useMemo, useState } from "react";
 import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Leaderboard } from "@/components/Statistics/Leaderboard";
 
 export default function StatsScreen() {
   const [results, setResults] = useState<PersistedExamResult[]>([]);
@@ -46,7 +50,7 @@ export default function StatsScreen() {
           color: colors.text,
         },
       }),
-    [colors]
+    [colors],
   );
 
   useEffect(() => {
@@ -101,12 +105,14 @@ export default function StatsScreen() {
     >
       <SectionHeader
         title="Статистика"
-        titleColor={colors.tabStats}
+        titleColor={colors.primary}
         subtitle="Результаты прохождения экзаменов"
       />
 
       <MainStats stats={stats} />
       <AdditionalStats stats={stats} />
+
+      <Leaderboard />
 
       <ResultHistory
         results={results}

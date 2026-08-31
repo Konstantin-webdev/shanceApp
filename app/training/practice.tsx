@@ -1,12 +1,12 @@
 
 import { useProfessionStore } from "@/components/store/useProfessionStore";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "@/shared/theme/ThemeProvider";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { AppState, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { hasQuestionsForProfession } from "@/components/data/questions";
+import { getQuestionCountForProfession } from "@/constants/professionsList";
 import { getQuestionsByProfessionAndTopic } from "@/components/data/questionsByTopic";
 import NotImplementedScreen from "@/components/NotImplementedScreen";
 import QuestionItem from "@/components/QuestionItem";
@@ -46,7 +46,7 @@ export default function PracticeScreen() {
           return;
         }
 
-        if (!hasQuestionsForProfession(selectedProfession.id)) {
+        if (getQuestionCountForProfession(selectedProfession.id) === 0) {
           if (isMounted) setIsLoading(false);
           return;
         }
